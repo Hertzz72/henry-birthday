@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Henry!</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #101629, #243b55, #141e30);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 430px;
+    padding: 35px 24px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 25px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 15px 50px rgba(0,0,0,0.4);
+    animation: appear 1.5s ease;
+    z-index: 2;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.cake {
+    font-size: 70px;
+    margin-bottom: 18px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-10px); }
+}
+
+h1 {
+    font-size: 34px;
+    color: #a9d6ff;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    font-size: 16px;
+    color: #d4e4f7;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+button {
+    background: linear-gradient(135deg, #64b5f6, #7e8cff);
+    border: none;
+    padding: 15px 26px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #101629;
+    cursor: pointer;
+    margin: 5px;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+#message {
+    display: none;
+    margin-top: 28px;
+    animation: appear 1s ease;
+}
+
+#message h2 {
+    color: #a9d6ff;
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+#message p {
+    line-height: 1.9;
+    font-size: 16px;
+    color: #e5edf8;
+}
+
+.signature {
+    margin-top: 25px;
+    color: #a9d6ff;
+    font-style: italic;
+    font-size: 17px;
+}
+
+.footer {
+    margin-top: 30px;
+    font-size: 12px;
+    color: #9eb5d0;
+}
+
+.music-status {
+    font-size: 12px;
+    color: #b8d7f5;
+    margin-top: 16px;
+}
+
+.heart, .sparkle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.heart {
+    bottom: -40px;
+    animation: float 6s linear forwards;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.sparkle {
+    top: -20px;
+    animation: fall 5s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(500deg);
+        opacity: 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="birthdayMusic" autoplay loop playsinline preload="auto">
+    <source src="./birthday.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+    <div class="cake">🎂</div>
+
+    <h1>Happy Birthday, Henry!</h1>
+
+    <p class="subtitle">
+        Today is your day, bro! 🥳
+
+        Another year, another adventure.
+        I've got something special for you.
+    </p>
+
+    <button id="surpriseButton" onclick="openMessage()">
+        Open Your Surprise 🎁
+    </button>
+
+    <div id="message">
+
+        <h2>To My Brother, Henry! 🤜🤛</h2>
+
+        <p>
+            Happy Birthday, bro! 🎉
+
+            Another year older, but hopefully
+            a little wiser! 😂
+
+            I wish you nothing but happiness,
+            success, good health, and countless
+            unforgettable memories.
+
+            No matter where life takes us,
+            keep chasing your dreams, stay strong,
+            and never lose that crazy personality
+            that makes you YOU.
+
+            Here's to more adventures, more laughs,
+            and many more years of brotherhood.
+
+            Enjoy your day, legend!
+        </p>
+
+        <div class="signature">
+            From your brother ❤️
+        </div>
+
+    </div>
+
+    <p class="music-status" id="musicStatus">
+        🎵 Playing a little birthday music...
+    </p>
+
+    <div class="footer">
+        Made with ❤️ for Henry
+        <br><br>
+        © 2026 | A Birthday Surprise
+    </div>
+
+</div>
+
+<script>
+
+const music = document.getElementById("birthdayMusic");
+const musicStatus = document.getElementById("musicStatus");
+
+music.volume = 0.8;
+
+// Try automatic playback when website opens
+window.addEventListener("load", function() {
+
+    music.play().then(() => {
+        musicStatus.innerHTML = "🎵 Birthday music is playing!";
+    }).catch(() => {
+        musicStatus.innerHTML =
+            "🎵 Tap Open Your Surprise to start the music!";
+    });
+
+});
+
+// Birthday surprise
+function openMessage() {
+
+    document.getElementById("message").style.display = "block";
+
+    document.getElementById("surpriseButton").style.display = "none";
+
+    // Start music after user interaction if autoplay was blocked
+    if (music.paused) {
+        music.play().then(() => {
+            musicStatus.innerHTML = "🎵 Birthday music is playing!";
+        }).catch(() => {
+            musicStatus.innerHTML = "Music could not be played. Check the MP3 file.";
+        });
+    }
+
+    // Floating hearts
+    for (let i = 0; i < 30; i++) {
+        setTimeout(createHeart, i * 120);
+    }
+
+    // Falling confetti
+    for (let i = 0; i < 40; i++) {
+        setTimeout(createSparkle, i * 100);
+    }
+
+}
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML = ["❤️", "💙", "✨", "🤜🤛", "🎉"][
+        Math.floor(Math.random() * 5)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 8000);
+
+}
+
+function createSparkle() {
+
+    const sparkle = document.createElement("div");
+
+    sparkle.className = "sparkle";
+
+    sparkle.innerHTML = ["✨", "🎊", "⭐", "🎉"][
+        Math.floor(Math.random() * 4)
+    ];
+
+    sparkle.style.left = Math.random() * 100 + "vw";
+    sparkle.style.fontSize = (12 + Math.random() * 20) + "px";
+    sparkle.style.animationDuration = (3 + Math.random() * 4) + "s";
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => sparkle.remove(), 7000);
+
+}
+
+</script>
+
+</body>
+</html>
